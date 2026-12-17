@@ -10,6 +10,15 @@ const adminRoutes=require('./routes/adminRoutes')
 const errorHandler=require('./middleware/errorHandler')
 const notFound=require('./middleware/notFound')
 const app=express()
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Backend API is running successfully!",
+    developer: "Syed Faiq Ali"
+  });
+});
+
 app.use(helmet({contentSecurityPolicy:{directives:{defaultSrc:["'self'"],imgSrc:["'self'",'data:','https://images.unsplash.com'],styleSrc:["'self'","'unsafe-inline'",'https://fonts.googleapis.com'],fontSrc:["'self'",'https://fonts.gstatic.com','data:'],scriptSrc:["'self'"],connectSrc:["'self'",process.env.CLIENT_URL||'http://localhost:5173']}}}))
 app.use(cors({origin:process.env.CLIENT_URL||'http://localhost:5173',credentials:true}))
 app.use(express.json({limit:'1mb'}))
