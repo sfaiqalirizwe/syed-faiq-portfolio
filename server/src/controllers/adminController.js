@@ -1,0 +1,10 @@
+const Project=require('../models/Project'),Testimonial=require('../models/Testimonial'),Blog=require('../models/Blog'),Message=require('../models/Message')
+const asyncHandler=require('../utils/asyncHandler')
+const models={projects:Project,testimonials:Testimonial,blogs:Blog}
+exports.list=key=>asyncHandler(async(req,res)=>{const data=await models[key].find().sort({createdAt:-1});res.json({success:true,data})})
+exports.create=key=>asyncHandler(async(req,res)=>{const data=await models[key].create(req.body);res.status(201).json({success:true,data})})
+exports.update=key=>asyncHandler(async(req,res)=>{const data=await models[key].findByIdAndUpdate(req.params.id,req.body,{new:true,runValidators:true});if(!data)return res.status(404).json({success:false,message:'Item not found'});res.json({success:true,data})})
+exports.remove=key=>asyncHandler(async(req,res)=>{const data=await models[key].findByIdAndDelete(req.params.id);if(!data)return res.status(404).json({success:false,message:'Item not found'});res.json({success:true,message:'Deleted'})})
+exports.messages=asyncHandler(async(req,res)=>{const data=await Message.find().sort({createdAt:-1});res.json({success:true,data})})
+exports.readMessage=asyncHandler(async(req,res)=>{const data=await Message.findByIdAndUpdate(req.params.id,{read:true},{new:true});if(!data)return res.status(404).json({success:false,message:'Message not found'});res.json({success:true,data})})
+exports.deleteMessage=asyncHandler(async(req,res)=>{const data=await Message.findByIdAndDelete(req.params.id);if(!data)return res.status(404).json({success:false,message:'Message not found'});res.json({success:true,message:'Deleted'})})

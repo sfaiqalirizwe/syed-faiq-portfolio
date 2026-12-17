@@ -1,0 +1,4 @@
+import SectionTitle from '../components/SectionTitle'
+import { ArrowUpRight } from 'lucide-react'
+import { posts } from '../data/portfolio'
+export default function Blog(){return <section className="section container" id="blog"><SectionTitle eyebrow="NOTES & IDEAS" title={<>Learning in public. <span className="gradient-text">Sharing what works.</span></>} text="Short articles about frontend, backend and building complete products."/><div className="blog-grid">{posts.map((p,i)=><article className="blog-card" key={p.title}><div className={`blog-art blog-art-${i+1}`}><span>0{i+1}</span><b>{p.category}</b></div><div className="blog-body"><small>{p.date} · 4 min read</small><h3>{p.title}</h3><p>{p.excerpt}</p><a href="#contact">Read article <ArrowUpRight size={15}/></a></div></article>)}</div></section>}

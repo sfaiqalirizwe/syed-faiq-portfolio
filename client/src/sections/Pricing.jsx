@@ -1,0 +1,8 @@
+import SectionTitle from '../components/SectionTitle'
+import { Check, ArrowUpRight } from 'lucide-react'
+const plans=[
+ {name:'Starter',price:'Let’s talk',desc:'A focused start for a simple web presence.',features:['Responsive page or small website','Modern UI implementation','Contact form integration','Basic deployment guidance']},
+ {name:'Business',price:'Custom quote',desc:'A complete solution for a growing business.',popular:true,features:['Multi-page React application','Backend API + database','Authentication if required','Third-party integrations','Deployment support']},
+ {name:'Advanced',price:'Custom quote',desc:'A tailored product with more complex workflows.',features:['Full-stack application architecture','Role-based dashboards','Payment integration','Testing and launch support','Post-launch improvements']}
+]
+export default function Pricing(){return <section className="section container" id="pricing"><SectionTitle eyebrow="SIMPLE PACKAGES" title={<>The right scope for <span className="gradient-text">your next step.</span></>} text="Every project is different. Final pricing depends on features, integrations and timeline."/><div className="pricing-grid">{plans.map(p=><div className={`price-card ${p.popular?'featured':''}`} key={p.name}>{p.popular&&<span className="popular-label">MOST FLEXIBLE</span>}<span className="eyebrow">{p.name.toUpperCase()}</span><h3>{p.price}</h3><p>{p.desc}</p><div className="price-divider"/><ul>{p.features.map(f=><li key={f}><Check size={16}/>{f}</li>)}</ul><a className={`btn ${p.popular?'btn-gradient':'btn-outline'}`} href="#contact">Get a quote <ArrowUpRight size={16}/></a></div>)}</div></section>}

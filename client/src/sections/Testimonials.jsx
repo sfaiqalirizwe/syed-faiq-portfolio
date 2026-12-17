@@ -1,0 +1,5 @@
+import { useState } from 'react'
+import SectionTitle from '../components/SectionTitle'
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
+import { testimonials } from '../data/portfolio'
+export default function Testimonials(){const [index,setIndex]=useState(0);const t=testimonials[index];return <section className="section container" id="testimonials"><SectionTitle eyebrow="KIND WORDS" title={<>Trust is built <span className="gradient-text">one project at a time.</span></>} text="This section is ready for genuine client feedback. Sample copy is clearly marked and should be replaced."/><div className="testimonial-card"><Quote className="quote-mark"/><div className="stars">★★★★★</div><blockquote>“{t.quote}”</blockquote><div className="testimonial-bottom"><div className="testimonial-avatar">{t.initials}</div><div><b>{t.name}</b><small>{t.role}</small></div><div className="testimonial-controls"><button onClick={()=>setIndex((index+testimonials.length-1)%testimonials.length)} aria-label="Previous"><ChevronLeft/></button><button onClick={()=>setIndex((index+1)%testimonials.length)} aria-label="Next"><ChevronRight/></button></div></div></div></section>}
